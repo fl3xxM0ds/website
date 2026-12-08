@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090606">
+
+<title>FLEXX XITERS</title>
+<link rel="icon" type="image/png" href="./logo.png">
+<link rel="apple-touch-icon" href="./logo.png">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #090606;
+  --card: #150c0d;
+  --red: #e52b36;
+  --red-dark: #87151d;
+  --text: #f5f2f2;
+  --muted: #817174;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 35%, #351012 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Inter', Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image: linear-gradient(
+    rgba(255,255,255,.025) 1px,
+    transparent 1px
+  );
+  background-size: 100% 4px;
+}
+
+header {
+  height: 125px;
+  width: 100%;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand img {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+}
+
+.brand h1 {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.version {
+  color: var(--muted);
+  border: 1px solid #392023;
+  background: #190e10;
+  border-radius: 30px;
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+main {
+  width: calc(100% - 40px);
+  max-width: 390px;
+  margin: 45px auto 100px;
+  position: relative;
+  z-index: 1;
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(38,19,21,.96),
+    rgba(16,9,10,.98)
+  );
+  border: 1px solid rgba(174,57,65,.32);
+  border-radius: 30px;
+  padding: 48px 25px 35px;
+  text-align: center;
+  box-shadow:
+    0 25px 70px rgba(0,0,0,.5),
+    inset 0 1px 0 rgba(255,255,255,.035);
+  animation: appear .7s ease both;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(229,43,54,.8),
+    transparent
+  );
+}
+
+.logo {
+  width: 105px;
+  height: 95px;
+  object-fit: contain;
+  margin-bottom: 22px;
+  filter: drop-shadow(0 0 18px rgba(229,43,54,.18));
+  animation: float 4s ease-in-out infinite;
+}
+
+.panel h2 {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin-bottom: 35px;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+}
+
+.action {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  border: 1px solid #a5222b;
+  background: linear-gradient(135deg, #261011, #16090a);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  transition: transform .2s, background .2s, box-shadow .2s;
+}
+
+.action:hover {
+  background: linear-gradient(135deg, #451317, #220b0e);
+  box-shadow: 0 0 22px rgba(229,43,54,.13);
+}
+
+.action:active {
+  transform: scale(.97);
+}
+
+.download {
+  background: linear-gradient(135deg, #9d1d28, #5d1018);
+  border-color: #e43b45;
+}
+
+.download:hover {
+  background: linear-gradient(135deg, #c32936, #78141e);
+  box-shadow: 0 5px 25px rgba(229,43,54,.2);
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 15px 10px 30px;
+  color: #665052;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (max-width: 360px) {
+  header {
+    padding: 0 5%;
+  }
+
+  .brand h1 {
+    font-size: 14px;
+    letter-spacing: 3px;
+  }
+
+  .panel {
+    padding: 40px 19px 28px;
+  }
+
+  .panel h2 {
+    font-size: 23px;
+  }
+
+  .action {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="./logo.png" alt="FLEXX Logo">
+    <h1>FLEXX XITERS</h1>
+  </div>
+  <span class="version">V3</span>
+</header>
+
+<main>
+  <section class="panel">
+
+    <img
+      class="logo"
+      src="./logo.png"
+      alt="FLEXX XITERS"
+    >
+
+    <h2>FLEXX XITERS</h2>
+
+    <p class="subtitle">FLEXX BEYOND LIMITS</p>
+
+    <div class="buttons">
+
+      <a
+        class="action download"
+        href="./FLEXX%20XITERS.APK"
+        download="FLEXX XITERS.APK">
+        DOWNLOAD
+      </a>
+
+      <a
+        class="action"
+        href="https://whatsapp.com/channel/0029VbEK2RK9RZAP4b6TKw3e"
+        target="_blank"
+        rel="noopener noreferrer">
+        WHATSAPP CHANNEL
+      </a>
+
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  MADE BY FLEXX
+</footer>
+
+</body>
+</html>
